@@ -1,45 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GYM SPACE - Organización y Rutinas</title>
-  <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYM SPACE</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-  <header>
-    <h1>GYM SPACE</h1>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#rutinas">Rutinas y zonas</a></li>
-        <li><a href="#registro">Registro</a></li>
-      </ul>
+  <header class="site-header">
+    <div class="brand-name">GYM SPACE</div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#planes">Planes</a>
+      <a href="#rutinas">Rutinas</a>
+      <a href="#inscripcion">Inscripción</a>
     </nav>
   </header>
-
-  <main>
-    <section id="inicio">
-      <h2>Inicio</h2>
-      <p>Organiza tus rutinas de entrenamiento, consulta zonas del gimnasio y lleva el control de tus sesiones en un solo lugar.</p>
+ 
+  <main class="container">
+    <section id="planes" class="card-section">
+      <h1>GYM SPACE — Entrena sin límites</h1>
+      <p>Selecciona tu plan para ver el costo mensual y beneficios incluidos.</p>
+ 
+      <label for="planSelect">Elige un plan:</label>
+      <select id="planSelect">
+        <option value="basico">Plan Básico (Bs. 120/mes)</option>
+        <option value="intermedio">Plan Pro (Bs. 180/mes)</option>
+        <option value="full">Plan Full Acceso (Bs. 250/mes)</option>
+      </select>
+ 
+      <div id="resultadoPlan" class="resultado-box"></div>
     </section>
-
-    <section id="rutinas">
-      <h2>Rutinas y zonas</h2>
-      <p>Consulta rutinas por día o grupo muscular y revisa las áreas disponibles del gimnasio sin perder notas en chats sueltos.</p>
+ 
+    <section id="rutinas" class="card-section">
+      <h2>Zonas y rutinas</h2>
+      <div class="grid-zonas">
+        <article class="zona-card">
+          <h3>Peso libre</h3>
+          <p>Mancuernas, barras olímpicas y racks de potencia.</p>
+        </article>
+        <article class="zona-card">
+          <h3>Cardio y resistencia</h3>
+          <p>Caminadoras, bicicletas estáticas y remadoras.</p>
+        </article>
+        <article class="zona-card">
+          <h3>Entrenamiento funcional</h3>
+          <p>Circuitos guiados para fuerza, movilidad y condición.</p>
+        </article>
+      </div>
     </section>
-
-    <section id="registro">
-      <h2>Registro</h2>
-      <p>Espacio inicial para registrar sesiones y validar datos básicos de entrenamiento.</p>
+ 
+    <section id="inscripcion" class="card-section">
+      <h2>Pre-inscripción rápida</h2>
+      <form id="formInscripcion" novalidate>
+        <div class="campo">
+          <label for="nombreUsuario">Nombre completo</label>
+          <input type="text" id="nombreUsuario" placeholder="Ej. Diego Castillo" />
+        </div>
+ 
+        <div class="campo">
+          <label for="edadUsuario">Edad</label>
+          <input type="number" id="edadUsuario" placeholder="Ej. 18" />
+        </div>
+ 
+        <button type="submit" class="btn-enviar">Calcular acceso</button>
+      </form>
+ 
+      <p id="mensajeValidacion" class="mensaje-estado"></p>
     </section>
   </main>
-
-  <footer>
-    <p>Proyecto: GYM SPACE</p>
-    <p>Integrantes: Diego Castillo Flores, Héctor Ricardo Chuquimia Espinoza, David Aguilar García.</p>
-  </footer>
-
+ 
   <script src="main.js"></script>
 </body>
 </html>
